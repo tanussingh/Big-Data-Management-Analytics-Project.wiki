@@ -33,7 +33,7 @@ As discussed on May 03, 2019, the general structure is following:
     ```
 4. Spark streaming script writes the output to another Kafka stream. 
 5. A Spark/Python script reads this stream, performs deduplication by comparing Doc2Vec vectors and UDParse output. 
-6. The script performing deduplication compares current article to each article for the day and adds duplicates to a list. This list is added to each of the articles as another columns (along with score?). The final document to write to Mongo DB looks like this: 
+6. The script performing deduplication compares current article to each article for the day and adds duplicates to a list. This list is added to each of the articles as other columns (along with score?). The final document is directly written to Mongo DB from Spark. The final document to write to Mongo DB looks like this: 
     ```
     {
       "url": "<full url of page>",
